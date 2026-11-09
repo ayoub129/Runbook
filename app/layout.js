@@ -1,0 +1,4 @@
+﻿import './globals.css';
+export const metadata = {title: 'Runbook Pack | Your next handoff, handled.', description: 'Turn browser workflows into editable IT runbooks.', icons: {icon: '/mark.svg'}};
+function Brand(){return <a className="brand" href="/"><img src="/mark.svg" width="34" height="34" alt=""/>Runbook<span>Pack</span></a>}
+export default function RootLayout({children}){return <html lang="en"><body><header className="nav wrap"><Brand/><nav aria-label="Main navigation"><a href="/#workflow">How it works</a><a href="/#features">Features</a><a href="/#pricing">Pricing</a><a href="/contact">Contact</a><a className="nav-cta" href="/sample-guide">Explore a runbook <span aria-hidden="true">↗</span></a></nav></header>{children}<footer className="wrap"><Brand/><span>Less tribal knowledge. More shared know-how.</span><nav aria-label="Footer navigation"><a href="/#pricing">Pricing</a><a href="/contact">Contact ↗</a></nav></footer></body></html>}
