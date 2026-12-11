@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My guides | Runbook Pack</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="review.css">
+  <script type="module" src="review.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">RUNBOOK PACK · LOCAL DRAFT</p>
+        <h1>My guides</h1>
+        <p>Edit the steps and check screenshots for sensitive details before downloading.</p>
+      </div>
+      <div class="export-controls">
+        <label for="export-format">Format
+          <select id="export-format"></select>
+        </label>
+        <label for="zip-name">File name (optional)
+          <input id="zip-name" type="text" maxlength="120">
+        </label>
+        <button id="download" class="primary" type="button" disabled>Download guide</button>
+      </div>
+    </header>
+    <div class="library-bar">
+      <label for="guide-picker">Open guide
+        <select id="guide-picker"></select>
+      </label>
+      <button id="new-guide" type="button" disabled>New guide</button>
+      <button id="delete-guide" type="button" class="danger">Delete guide</button>
+      <div class="backup-actions">
+        <button id="backup" type="button">Back up library</button>
+        <button id="restore" type="button">Restore from backup</button>
+        <input id="restore-file" type="file" accept=".zip,application/zip" hidden>
+      </div>
+    </div>
+    <p class="backup-note">Guides are saved only in this browser. Back up your library to keep a copy, or to move it to another computer.</p>
+    <section id="pro" class="pro-panel" aria-labelledby="pro-title">
+      <div class="pro-heading">
+        <h2 id="pro-title">Runbook Pack Pro</h2>
+        <p id="plan-status"></p>
+      </div>
+      <div id="upgrade">
+        <ul>
+          <li>Unlimited guides (free plan: <span data-free-limit></span>)</li>
+          <li>Single HTML, Markdown and PDF exports</li>
+          <li>No "Made with Runbook Pack" line on exports</li>
+        </ul>
+        <div class="pro-actions">
+          <a id="buy" class="button primary" target="_blank" rel="noopener">Buy Pro</a>
+          <label for="license-key">Have a license key?
+            <input id="license-key" type="text" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Paste it from your purchase email">
+          </label>
+          <button id="activate" type="button">Activate</button>
+        </div>
+      </div>
+      <div id="pro-active" hidden>
+        <button id="deactivate" type="button">Deactivate on this browser</button>
+      </div>
+    </section>
+    <section class="guide-details" aria-label="Guide details">
+      <label>Guide name <input id="guide-name" maxlength="120" placeholder="Runbook guide"></label>
+      <label>Introduction (optional) <textarea id="guide-intro" rows="2" maxlength="4000" placeholder="What this guide covers and who it is for."></textarea></label>
+    </section>
+    <p id="status" role="status"></p>
+    <p id="empty" hidden>No steps yet. Capture a step from the extension toolbar, then return here.</p>
+    <ol id="steps"></ol>
+    <template id="step-template">
+      <li>
+        <div class="step">
+          <div>
+            <label>Step title <input name="title" maxlength="240"></label>
+            <label>Instructions <textarea name="instructions" rows="4"></textarea></label>
+            <div class="actions">
+              <button type="button" data-action="up">Move up</button>
+              <button type="button" data-action="down">Move down</button>
+              <button type="button" data-action="delete">Delete step</button>
+            </div>
+          </div>
+          <div class="screenshot">
+            <img loading="lazy" alt="Captured browser viewport">
+            <button type="button" data-action="redact">Redact screenshot</button>
+            <button type="button" data-action="marker" hidden>Hide click marker</button>
+          </div>
+        </div>
+      </li>
+    </template>
+  </main>
+  <dialog id="redaction" aria-labelledby="redaction-title">
+    <div class="redaction-content">
+      <h2 id="redaction-title">Redact screenshot</h2>
+      <p>Drag a solid box over each detail you want to cover. Saving permanently replaces this screenshot in the guide.</p>
+      <canvas aria-label="Screenshot redaction preview"></canvas>
+      <p id="redaction-status" role="status"></p>
+      <div class="actions">
+        <button id="undo-mask" type="button" disabled>Undo last box</button>
+        <button id="cancel-redaction" type="button">Cancel</button>
+        <button id="save-redaction" class="primary" type="button" disabled>Save redaction</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

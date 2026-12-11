@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light;
+  --ink: #182427;
+  --muted: #4c6265;
+  --accent: #006657;
+  --accent-hover: #005247;
+  --line: #d4e2df;
+  --surface: #fff;
+  --wash: #eff7f4;
+  --shadow: 0 12px 32px rgb(21 60 51 / 8%);
+  color: var(--ink);
+  background: #f3f8f6;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+.eyebrow {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+button, .button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+button:hover:not(:disabled), .button:hover { background: var(--wash); border-color: #a9c7bf; }
+button:disabled { opacity: .52; cursor: default; }
+.primary { background: var(--accent); color: white; border-color: var(--accent); }
+.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  button, .button { transition: none; }
+}
+
+/* Click marker overlay. Exports draw the same box into the image (marker.js). */
+.marker-frame { position: relative; display: block; }
+.marker-frame > img { width: 100%; }
+.click-marker {
+  position: absolute;
+  box-sizing: content-box;
+  margin: -5px 0 0 -5px;
+  padding: 3px;
+  border: 2px solid #ff5a1f;
+  border-radius: 8px;
+  background: rgb(255 90 31 / 12%);
+  pointer-events: none;
+}

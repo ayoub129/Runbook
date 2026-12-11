@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock IT Admin Portal</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #18263a; background: #edf2f8; font: 18px system-ui, sans-serif; }
+header { background: #122641; color: white; padding: 20px 7%; font-weight: 700; }
+main { max-width: 850px; margin: 40px auto; padding: 32px; background: white; border: 1px solid #d5dfec; border-radius: 16px; }
+.badge { font-size: 14px; color: #365979; background: #e6eff9; padding: 6px 10px; border-radius: 6px; }
+h1 { margin: 16px 0; }
+p { line-height: 1.5; }
+a { display: inline-block; padding: 10px 18px; border-radius: 6px; background: #174da7; color: white; text-decoration: none; font-weight: 600; }
+label { display: block; margin-top: 14px; font-weight: 600; }
+input { display: block; margin-top: 5px; margin-bottom: 20px; width: 100%; padding: 10px; border: 1px solid #8499b2; border-radius: 6px; font: inherit; }
+.success { background: #e4f5ec; color: #194d35; padding: 16px; border-radius: 8px; }
+</style>
+<header>IT Admin Portal</header>
+<main id="screen"></main>
+<script>
+const screens = {
+  users: '<span class="badge">TRAINING DEMO</span><h1>Active users</h1><p>Manage the people in your demo organization.</p><a href="?step=add">Add a user</a>',
+  add: '<span class="badge">TRAINING DEMO</span><h1>Add a user</h1><label>Display name<input value="Taylor Reed"></label><label>Username<input value="taylor.reed@example.test"></label><a href="?step=done">Create user</a>',
+  done: '<span class="badge">TRAINING DEMO</span><h1>User created</h1><p class="success">Taylor Reed was added to Active users in this simulation.</p><a href="?step=users">Back to Active users</a>'
+};
+const step = new URLSearchParams(location.search).get('step');
+const screen = document.getElementById('screen');
+screen.innerHTML = Object.hasOwn(screens, step) ? screens[step] : screens.users;
+document.title = screen.querySelector('h1').textContent + ' | Mock IT Admin Portal';
+</script>
+</html>
+

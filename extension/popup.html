@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runbook Pack</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/>
+          </svg>
+        </span>
+        <div><p class="eyebrow">Local workspace</p><h1>Runbook Pack</h1></div>
+      </div>
+      <p class="intro">Turn browser tasks into step-by-step guides. Screenshots stay on this device and can include anything visible on the page.</p>
+    </header>
+    <section class="recorder" aria-label="Capture controls">
+      <div class="recorder-actions">
+        <button id="record" class="primary" type="button" disabled>Start recording</button>
+        <button id="capture" type="button" disabled>Capture step</button>
+        <button id="add-tab" type="button" hidden>Add this tab to recording</button>
+      </div>
+      <label class="setting">
+        <input id="hide-sensitive" type="checkbox" checked>
+        <span>Hide passwords, emails, phone and card numbers in screenshots</span>
+      </label>
+      <p id="recording-state" aria-live="polite"></p>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="draft" aria-labelledby="guide-title">
+      <h2 id="guide-title">Current guide</h2>
+      <div class="guide-actions">
+        <button id="new-guide" type="button" disabled>New guide</button>
+        <a class="button" href="review.html" target="_blank" rel="noopener">My guides</a>
+      </div>
+      <p id="plan" hidden><span id="plan-text"></span> <a id="plan-link" href="review.html#pro" target="_blank" rel="noopener">Upgrade</a></p>
+      <h3>Saved steps <span id="count"></span></h3>
+      <p id="empty" hidden>No steps yet. Open a website and capture your first step.</p>
+      <ol id="steps"></ol>
+    </section>
+  </main>
+</body>
+</html>
+
+

@@ -1,6 +1,6 @@
 ﻿const groups = [
   {id:'capture',number:'01',title:'Capture the whole process.',label:'RECORD & CAPTURE',icon:'◉',items:[
-    ['Start and stop recording','Capture screenshots after supported button and link clicks on regular web pages.'],
+    ['Start and stop recording','Each supported button or link click becomes a step named after what you clicked, with a screenshot that highlights it.'],
     ['Capture a step manually','Save the current browser viewport whenever a step needs extra context.'],
     ['Record across selected tabs','Add another tab to the current recording when your workflow spans multiple pages.'],
     ['See recording status','Check included tabs, recording notices, and missed-capture counts from the popup.']
